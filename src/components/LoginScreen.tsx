@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { BookOpen } from 'lucide-react';
+import Footer from './Footer';
 
 interface LoginScreenProps {
   onLogin: (username: string) => void;
@@ -25,8 +26,9 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white px-4 py-12">
-      <main className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="flex min-h-screen flex-col bg-white">
+      <div className="flex flex-1 items-center justify-center px-4 py-12">
+        <main className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-8 shadow-sm">
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
             <BookOpen className="h-6 w-6" aria-hidden="true" />
@@ -97,7 +99,10 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
             Login
           </button>
         </form>
-      </main>
+        </main>
+      </div>
+
+      <Footer />
     </div>
   );
 }

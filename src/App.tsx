@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import BookManagementScreen from './components/BookManagementScreen';
 import DashboardScreen from './components/DashboardScreen';
+import Footer from './components/Footer';
 import LoginScreen from './components/LoginScreen';
 import Navbar from './components/Navbar';
 import { SAMPLE_BOOKS } from './data/sampleBooks';
@@ -70,14 +71,14 @@ export default function App() {
         : 'all';
 
   return (
-    <div className="min-h-screen bg-white text-slate-800">
+    <div className="flex min-h-screen flex-col bg-white text-slate-800">
       <Navbar
         activeSection={activeSection}
         onNavigate={setActiveSection}
         onLogout={handleLogout}
       />
 
-      <main>
+      <main className="flex-1">
         {activeSection === 'home' ? (
           <DashboardScreen
             username={loggedInUser}
@@ -95,6 +96,8 @@ export default function App() {
           />
         )}
       </main>
+
+      <Footer />
     </div>
   );
 }
